@@ -10,4 +10,6 @@
     <string name="menu_home">Home</string>
     <string name="menu_liste">"Liste Etudiants "</string>
     <string name="menu_ajout">Ajout d\'un Etudiant</string>
+    <string name="admin_iset">Admin Iset</string>
+    <string name="developement_mobile_android">developement mobile Android</string>
 </resources>

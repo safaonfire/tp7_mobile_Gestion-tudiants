@@ -7,8 +7,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
+import com.isetr.tp5app.EtudiantApplication
 import com.isetr.tp5app.databinding.FragmentHomeBinding
 import com.isetr.tp5app.viewModel.EtudiantViewModel
+import com.isetr.tp5app.viewModel.EtudiantViewModelFactory
 
 class HomeFragment : Fragment() {
 
@@ -23,16 +25,16 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        val homeViewModel =
-            ViewModelProvider(this).get(EtudiantViewModel::class.java)
+        val repository = (requireActivity().application as EtudiantApplication).repository
+        val factory = EtudiantViewModelFactory(repository)
+        val homeViewModel = ViewModelProvider(requireActivity(), factory)[EtudiantViewModel::class.java]
 
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         val root: View = binding.root
 
         val textView: TextView = binding.textHome
-        homeViewModel.text.observe(viewLifecycleOwner) {
-            textView.text = it
-        }
+        textView.text = ""
+
         return root
     }
 

@@ -15,11 +15,26 @@
         android:id="@+id/nav_liste"
         android:name="com.isetr.tp5app.ui.liste.ListeFragment"
         android:label="@string/menu_liste"
-        tools:layout="@layout/fragment_liste" />
+        tools:layout="@layout/fragment_liste" >
+    <action
+        android:id="@+id/action_liste_to_detail"
+        app:destination="@id/detailFragment" />
+    </fragment>
 
     <fragment
         android:id="@+id/nav_ajout"
         android:name="com.isetr.tp5app.ui.ajout.AjoutFragment"
         android:label="@string/menu_ajout"
-        tools:layout="@layout/fragment_ajout" />
+        tools:layout="@layout/fragment_ajout" >
+    <action
+        android:id="@+id/action_ajoutEtudiantFragnent2_to_listeEtudiantFragment2"
+        app:destination="@id/nav_liste" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.isetr.tp5app.ui.detail.DetailFragment"
+        android:label="Détails de l'étudiant"
+        tools:layout="@layout/fragment_detail" />
+
 </navigation>
